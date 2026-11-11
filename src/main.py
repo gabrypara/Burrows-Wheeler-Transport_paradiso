@@ -1,3 +1,27 @@
+def partition(arr, low, high):
+    pivot = arr[high]
+    i = low - 1
+
+    for j in range(low,high):
+        if arr[j] <= pivot:
+            i += 1
+            arr[i], arr[j] = arr[j], arr[i]
+
+    arr[i+1], arr[high] = arr[high], arr[i+1]
+    return i+1
+
+def quickSort(arr, low=0, high=None):
+    if high is None:
+        high = len(arr) - 1
+
+    if low < high:
+        pivot_index = partition(arr, low, high)
+        quickSort(arr, low, pivot_index-1)
+        quickSort(arr, pivot_index+1, high)
+
+
+
+
 word = "banana"
 l = list(word)
 
@@ -13,7 +37,7 @@ for i in range(0,len(l)):
     matrix.append(l.copy())
 
 #Second step - sorting
-matrix = sorted(matrix)
+quickSort(matrix)
 
 print("Sorted matrix")
 for x in matrix:
