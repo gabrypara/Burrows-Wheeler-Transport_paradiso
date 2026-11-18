@@ -65,7 +65,3 @@ def bwt_transform(word):
     print("\nBWT:", bwt_result)
 
     return bwt_result
-
-
-if __name__ == "__main__":
-    bwt_transform("banana")
